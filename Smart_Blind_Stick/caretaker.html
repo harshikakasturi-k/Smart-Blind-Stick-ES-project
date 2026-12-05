@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Blind Stick Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Smart Blind Stick</h1>
+    <h2>Emergency Monitoring Dashboard</h2>
+
+    <div class="alert-box" id="alertBox">
+        <h2>System Status</h2>
+        <p id="status">Waiting for emergency alerts...</p>
+    </div>
+
+    <div class="location-box">
+        <h2>Location Details</h2>
+        <p>Latitude: <span id="latitude">--</span></p>
+        <p>Longitude: <span id="longitude">--</span></p>
+        <p>Time: <span id="time">--</span></p>
+
+        <a id="mapLink" href="#" target="_blank" style="display:none;">
+            View Location on Google Maps
+        </a>
+    </div>
+
+<button id="testButton">Simulate Emergency</button>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

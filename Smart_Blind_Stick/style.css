@@ -1,0 +1,289 @@
+/* ==========================================
+   SMART BLIND STICK — MODERN LIGHT UI
+   Keeps all existing HTML IDs and JS behavior
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+    --navy: #142b4a;
+    --navy-soft: #254566;
+    --teal: #0f9d91;
+    --teal-dark: #087f78;
+    --green: #16845b;
+    --red: #dc4545;
+    --red-soft: #fff1f0;
+    --ink: #24364b;
+    --muted: #718096;
+    --line: #e5edf4;
+    --surface: #ffffff;
+    --background: #f3f7fb;
+    --shadow: 0 12px 34px rgba(31, 58, 87, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', Arial, sans-serif;
+    color: var(--ink);
+    padding: 58px 7%;
+    background:
+        radial-gradient(circle at 90% 4%, rgba(15, 157, 145, 0.09), transparent 26rem),
+        radial-gradient(circle at 5% 90%, rgba(75, 133, 190, 0.08), transparent 25rem),
+        var(--background);
+}
+
+/* Page heading */
+
+h1 {
+    max-width: 900px;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 9px;
+}
+
+h1::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 34px;
+    margin-right: 14px;
+    vertical-align: -5px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #18b5a5, #377fc0);
+}
+
+h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+body > h2 {
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0 0 38px 23px;
+}
+
+/* Dashboard cards */
+
+.alert-box,
+.location-box {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    padding: 29px 31px;
+    margin-bottom: 23px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid rgba(222, 233, 242, 0.9);
+    border-radius: 19px;
+    box-shadow: var(--shadow);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.alert-box:hover,
+.location-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px rgba(31, 58, 87, 0.11);
+}
+
+.alert-box {
+    border-left: 5px solid var(--teal);
+}
+
+.alert-box h2,
+.location-box h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 19px;
+    font-size: 1.08rem;
+}
+
+.alert-box h2::before {
+    content: "●";
+    color: var(--teal);
+    font-size: 0.8rem;
+}
+
+.location-box h2::before {
+    content: "⌖";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    color: var(--teal-dark);
+    background: #e8f8f6;
+    font-size: 1.15rem;
+}
+
+.alert-box p {
+    display: inline-block;
+    color: var(--green);
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.location-box p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 460px;
+    padding: 12px 0;
+    margin: 0;
+    color: var(--muted);
+    border-bottom: 1px solid #edf2f7;
+    font-size: 0.94rem;
+}
+
+.location-box p:last-of-type {
+    border-bottom: none;
+}
+
+.location-box span {
+    color: var(--navy);
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Buttons */
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 47px;
+    padding: 0 23px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #129e94, #087f78);
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    box-shadow: 0 7px 16px rgba(15, 157, 145, 0.2);
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 10px 21px rgba(15, 157, 145, 0.27);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(15, 157, 145, 0.35);
+    outline-offset: 3px;
+}
+
+/* Map link */
+
+#mapLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 11px 15px;
+    border: 1px solid #ccece7;
+    border-radius: 10px;
+    background: #effaf8;
+    color: var(--teal-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+#mapLink:hover {
+    background: #e0f5f1;
+    transform: translateY(-1px);
+}
+
+/* Emergency state when script updates the alert border */
+
+#alertBox[style*="border-left"] {
+    background: linear-gradient(110deg, #fffafa, #ffffff 58%);
+}
+
+#alertBox[style*="border-left: 6px solid red"],
+#alertBox[style*="border-left: 6px solid rgb(255, 0, 0)"] {
+    border-left-color: var(--red);
+}
+
+#alertBox[style*="border-left"] p {
+    color: var(--red);
+}
+
+/* Responsive layout */
+
+@media (max-width: 640px) {
+    body {
+        padding: 35px 19px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h1::before {
+        height: 27px;
+        margin-right: 10px;
+    }
+
+    body > h2 {
+        margin-left: 19px;
+        margin-bottom: 28px;
+    }
+
+    .alert-box,
+    .location-box {
+        padding: 23px 20px;
+        border-radius: 16px;
+    }
+
+    .location-box p {
+        gap: 10px;
+        font-size: 0.88rem;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

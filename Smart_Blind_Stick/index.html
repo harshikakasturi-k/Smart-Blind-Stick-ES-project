@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Blind Stick - Phone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Smart Blind Stick</h1>
+    <h2>Device Monitoring</h2>
+
+    <div class="alert-box">
+        <h2>Bluetooth Status</h2>
+        <p id="bleStatus">Not connected</p>
+        <button id="connectButton">Connect to Smart Stick</button>
+    </div>
+
+    <div class="location-box">
+        <h2>Phone Location</h2>
+        <p id="gpsStatus">Waiting for location...</p>
+    </div>
+
+    <script type="module" src="sender.js"></script>
+
+</body>
+</html>
