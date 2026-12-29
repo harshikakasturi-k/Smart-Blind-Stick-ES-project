@@ -9,7 +9,6 @@ Smart_Blind_Stick/
 ├── caretaker.html       # Caretaker emergency dashboard
 ├── index.html           # Phone interface
 ├── style.css            # Shared styling
-├── firebase.js          # Firebase initialization
 ├── script.js            # Caretaker dashboard logic
 ├── sender.js            # Phone BLE + GPS + Firebase logic
 └── SmartBlindStick.ino  # ESP32 Arduino firmware
